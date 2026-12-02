@@ -1,0 +1,35 @@
+/**
+ * Copyright (c) 2026 IANEL Technologies. All rights reserved.
+ * Cloudflare Workers config for the FLOWIQ web app (Angular, static files only: no server code).
+ * Build:  npm run build          -> dist/flowiq-web/browser
+ * Deploy: npx wrangler deploy    (or: npm run deploy, which builds first)
+ * Docs:   https://developers.cloudflare.com/workers/static-assets/
+ * The backend it calls is set in src/app/portal/portal.config.ts (PRODUCTION_API).
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "flowiq-web",
+  "compatibility_date": "2026-11-29",
+
+  // the files `ng build` makes (@angular/build:application puts them in browser/)
+  "assets": {
+    "directory": "./dist/flowiq-web/browser",
+    // any unknown path gets index.html, so links such as /portal/item/BG12 open the right page
+    "not_found_handling": "single-page-application",
+    // /foo/index.html -> /foo, and no trailing .html
+    "html_handling": "auto-trailing-slash"
+  },
+
+  // published at flowiq-web.<your-subdomain>.workers.dev; set false once a custom domain is attached
+  "workers_dev": true,
+  "preview_urls": true,
+
+  "observability": {
+    "enabled": true
+  }
+
+  // Custom domain (once the zone is on Cloudflare); also add it to CORS_ORIGINS on Render:
+  // "routes": [
+  //   { "pattern": "flowiq.ianeltechnologies.com", "custom_domain": true }
+  // ]
+}

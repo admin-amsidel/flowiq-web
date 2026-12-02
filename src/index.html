@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Copyright (c) 2026 IANEL Technologies. All rights reserved. FLOWIQ: internal product of IANEL Technologies. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="IANEL Technologies">
+  <title>FLOWIQ · IANEL Technologies</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="FLOWIQ: features, requirements, bugs, stories, release tracks and functionality documents in one place.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#3f51f5">
+  <link rel="icon" type="image/png" href="brand/flowiq-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <style>
+    #app-loader { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; align-content: center; gap: 18px;
+      background: #fff; transition: opacity .2s ease, visibility 0s; }
+    #app-loader.is-busy { background: rgba(255, 255, 255, .72); cursor: progress; }
+    #app-loader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .4s ease, visibility 0s .4s; }
+    .ldr { width: 60px; height: 55px; background: url(brand/flowiq-mark.png) center / contain no-repeat; animation: ldr-float 1.6s ease-in-out infinite; }
+    .ldr-bar { width: 120px; height: 4px; border-radius: 4px; background: #e2e7fe; overflow: hidden; }
+    .ldr-bar::after { content: ""; display: block; width: 40%; height: 100%; border-radius: 4px;
+      background: linear-gradient(90deg, #0a8cff, #3f51f5, #7a1ff0); animation: ldr-run 1.2s ease-in-out infinite; }
+    @keyframes ldr-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes ldr-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    @media (prefers-reduced-motion: reduce) { .ldr, .ldr-bar::after { animation: none; } }
+  </style>
+  <noscript><style>#app-loader { display: none; }</style></noscript>
+</head>
+<body>
+  <div id="app-loader" role="status" aria-live="polite">
+    <div class="ldr" aria-hidden="true"></div>
+    <div class="ldr-bar" aria-hidden="true"></div>
+    <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Loading…</span>
+  </div>
+  <app-root></app-root>
+  <script>setTimeout(function () { var l = document.getElementById('app-loader'); if (l) l.classList.add('is-hidden'); }, 15000);</script>
+</body>
+</html>
